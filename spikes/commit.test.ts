@@ -3,8 +3,8 @@ import { fs } from "memfs";
 import { expect, test } from "vitest";
 
 const dir = "/tutorial";
-fs.promises.mkdir(dir, { recursive: true });
-fs.promises.writeFile(`${dir}/index.js`, `console.log("Hello, World!")`);
+await fs.promises.mkdir(dir, { recursive: true });
+await fs.promises.writeFile(`${dir}/index.js`, `console.log("Hello, World!")`);
 
 await git.init({ fs, dir });
 
